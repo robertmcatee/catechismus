@@ -30,7 +30,7 @@ def write(p, s):
 def page(title, root, body, wide=False, tools=''):
     return f'''<!doctype html><html lang="{W['language']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} — {BRAND}</title><meta name="description" content="Independent static catechism reader demonstration. Demonstration text: {E(W['short_title'])}, public domain.">
-<link rel="stylesheet" href="{root}assets/style.css"></head><body data-root="{root}">
+<link rel="stylesheet" href="{root}assets/style.css?v=3"></head><body data-root="{root}">
 <a class="skip" href="#main">Skip to text</a><header class="site"><div class="bar">
 <a class="brand" href="{root}index.html"><b>✠</b> {BRAND}</a><span class="tag">Independent demonstration</span>
 <nav class="modes" aria-label="Site"><a href="{root}index.html">Contents</a><a href="{root}search.html">Search</a><a href="{root}about.html">About</a><button data-act="theme" title="Light or dark" aria-label="Light or dark">◐</button></nav></div>{tools}</header>

@@ -156,6 +156,7 @@ for f in SITE.rglob('*.html'):
         if href.startswith(('http://', 'https://', 'mailto:', 'data:')):
             continue
         target, _, frag = href.partition('#')
+        target = target.split('?', 1)[0]  # cache-busting query strings are not part of the path
         links += 1
         if target:
             tpath = (f.parent / target).resolve()
