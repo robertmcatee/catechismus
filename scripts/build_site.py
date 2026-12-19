@@ -33,7 +33,7 @@ def page(title, root, body, wide=False, tools=''):
 <link rel="stylesheet" href="{root}assets/style.css"></head><body data-root="{root}">
 <a class="skip" href="#main">Skip to text</a><header class="site"><div class="bar">
 <a class="brand" href="{root}index.html"><b>✠</b> {BRAND}</a><span class="tag">Independent demonstration</span>
-<nav class="modes" aria-label="Site"><a href="{root}index.html">Contents</a><a href="{root}search.html">Search</a><a href="{root}about.html">About</a></nav></div>{tools}</header>
+<nav class="modes" aria-label="Site"><a href="{root}index.html">Contents</a><a href="{root}search.html">Search</a><a href="{root}about.html">About</a><button data-act="theme" title="Light or dark" aria-label="Light or dark">◐</button></nav></div>{tools}</header>
 <main id="main" class="{'wide' if wide else ''}">{body}</main>
 <footer>Demonstration text: {E(W['short_title'])} — {E(W['rights'].lower())}. An independent demonstration — not a Vatican publication and not endorsed by the Holy See. <a href="{root}about.html">About this demonstration</a></footer>
 <script src="{root}assets/work.js"></script><script src="{root}assets/app.js"></script></body></html>'''
