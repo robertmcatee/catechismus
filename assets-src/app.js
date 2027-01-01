@@ -37,3 +37,19 @@ if(sf){const params=new URLSearchParams(location.search),q=params.get('q')||'';
    return '<div class="result"><a href="'+root+r[0]+'.html#'+W.unit.slug+r[3]+'">'+esc(W.grouping.singular+' '+r[1]+' · '+W.unit.singular+' '+r[3])+'</a><div><b>'+esc(r[4])+'</b></div><div class="snip">'+esc(snip)+'</div></div>'}).join('');
  }).catch(()=>out.textContent='Search index could not be loaded. Serve the folder over HTTP rather than opening it as a file.');}}
 })();
+
+/* The house ribbon, from the estate kit (2026-12-28): estate.js injects the
+   band into the placeholder below; estate.css carries its styling. The
+   <noscript> fallback on the index/about pages is styled by the same sheet. */
+(function(){
+  if(!document.querySelector('link[href*="assets/estate/estate.css"]')){
+    var l=document.createElement('link');l.rel='stylesheet';l.href='https://robertmcatee.net/assets/estate/estate.css';document.head.appendChild(l);
+  }
+  function add(){
+    if(document.querySelector('.estate-ribbon,[data-estate-ribbon]'))return;
+    var d=document.createElement('div');d.setAttribute('data-estate-ribbon','');d.setAttribute('data-font','georgia');
+    document.body.insertBefore(d,document.body.firstChild);
+    var s=document.createElement('script');s.src='https://robertmcatee.net/assets/estate/estate.js';document.head.appendChild(s);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+})();

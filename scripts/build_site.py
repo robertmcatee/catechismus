@@ -30,7 +30,8 @@ def write(p, s):
 def page(title, root, body, wide=False, tools=''):
     return f'''<!doctype html><html lang="{W['language']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} — {BRAND}</title><meta name="description" content="Independent static catechism reader demonstration. Demonstration text: {E(W['short_title'])}, public domain.">
-<link rel="stylesheet" href="{root}assets/style.css?v=3"></head><body data-root="{root}">
+<link rel="stylesheet" href="{root}assets/style.css?v=4"><link rel="stylesheet" href="https://robertmcatee.net/assets/estate/estate.css"></head><body data-root="{root}">
+<noscript><div class="estate-ribbon estate-ribbon--georgia"><a class="estate-ribbon-door" href="https://robertmcatee.net/">ROBERT MᶜATEE</a><span><a class="estate-ribbon-stop" href="https://robertmcatee.net/projects">Projects</a><a class="estate-ribbon-stop" href="https://robertmcatee.net/log">The Log</a></span></div></noscript>
 <a class="skip" href="#main">Skip to text</a><header class="site"><div class="bar">
 <a class="brand" href="{root}index.html"><b>✠</b> {BRAND}</a><span class="tag">Independent demonstration</span>
 <nav class="modes" aria-label="Site"><a href="{root}index.html">Contents</a><a href="{root}search.html">Search</a><a href="{root}about.html">About</a><button data-act="theme" title="Light or dark" aria-label="Light or dark">◐</button></nav></div>{tools}</header>
@@ -45,6 +46,12 @@ def tools(root, current=None):
     return f'''<div class="tools"><label class="sr" for="part-picker">{E(G['singular'])}</label><select id="part-picker">{opts}</select>
 <form class="ref" role="search"><label class="sr" for="ref">Go to {E(U['singular'].lower())}</label><input id="ref" placeholder="{U['slug'].upper()} 123 · {G['singular']} 5" autocomplete="off"><button>Go</button></form>
 <div class="settings" aria-label="Reading settings"><button data-act="smaller" aria-label="Smaller text">A−</button><button data-act="larger" aria-label="Larger text">A+</button><button data-act="theme" title="Light or dark">◐</button></div></div>'''
+
+def settings_tools():
+    return ('<div class="tools"><div class="settings" aria-label="Reading settings">'
+            '<button data-act="smaller" aria-label="Smaller text">A−</button>'
+            '<button data-act="larger" aria-label="Larger text">A+</button>'
+            '<button data-act="theme" title="Light or dark">◐</button></div></div>')
 
 def refs_html(refs):
     if not refs:
@@ -90,7 +97,7 @@ def main():
 <p class="edition">Demonstration text: {E(W['title'])} — the {E(W['short_title'])} (1885), public domain. {len(PARTS)} {G['plural'].lower()}, {total} {U['plural'].lower()}.</p>
 <form class="ref"><label class="sr" for="ref">Go to {E(U['singular'].lower())}</label><input id="ref" placeholder="{U['slug'].upper()} 123 · {G['singular']} 5 · {G['singular']} 5, {U['slug'].upper()} 32" autocomplete="off"><button>Read</button></form>
 <p><a href="{PARTS[0]['slug']}.html">Begin at {E(G['singular'])} {PARTS[0]['number']}</a> · <a href="search.html">Search the text</a> · <a href="about.html">About this demonstration</a></p></section>'''
-    write(SITE / 'index.html', page(W['short_title'], '', hero + f'<h2 class="testament">Contents</h2>' + contents_html(''), wide=True))
+    write(SITE / 'index.html', page(W['short_title'], '', hero + f'<h2 class="testament">Contents</h2>' + contents_html(''), wide=True, tools=settings_tools()))
 
     write(SITE / 'search.html', page('Search', '', f'''<h1 class="chapter">Search</h1>
 <form id="search-form" class="tools" style="padding:0"><input name="q" type="search" placeholder="original sin" style="flex:1" required><button>Search</button></form>
