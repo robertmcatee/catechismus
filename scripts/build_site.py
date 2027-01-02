@@ -31,7 +31,7 @@ def page(title, root, body, wide=False, tools=''):
     return f'''<!doctype html><html lang="{W['language']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)} — {BRAND}</title><meta name="description" content="Independent static catechism reader demonstration. Demonstration text: {E(W['short_title'])}, public domain.">
 <link rel="stylesheet" href="{root}assets/style.css?v=4"><link rel="stylesheet" href="https://robertmcatee.net/assets/estate/estate.css"></head><body data-root="{root}">
-<noscript><div class="estate-ribbon estate-ribbon--georgia"><a class="estate-ribbon-door" href="https://robertmcatee.net/">ROBERT MᶜATEE</a><span><a class="estate-ribbon-stop" href="https://robertmcatee.net/projects">Projects</a><a class="estate-ribbon-stop" href="https://robertmcatee.net/log">The Log</a></span></div></noscript>
+<noscript><div class="estate-ribbon estate-ribbon--georgia"><a class="estate-ribbon-door" href="https://robertmcatee.net/">Robert MᶜAtee</a><span><a class="estate-ribbon-stop" href="https://robertmcatee.net/projects">Projects</a><a class="estate-ribbon-stop" href="https://robertmcatee.net/log">The Log</a></span></div></noscript>
 <a class="skip" href="#main">Skip to text</a><header class="site"><div class="bar">
 <a class="brand" href="{root}index.html"><b>✠</b> {BRAND}</a><span class="tag">Independent demonstration</span>
 <nav class="modes" aria-label="Site"><a href="{root}index.html">Contents</a><a href="{root}search.html">Search</a><a href="{root}about.html">About</a><button data-act="theme" title="Light or dark" aria-label="Light or dark">◐</button></nav></div>{tools}</header>
